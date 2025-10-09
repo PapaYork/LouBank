@@ -5,6 +5,7 @@ import BottomSheet from '../../../components/bottomsheet';
 import Homeheader from '../../../components/header'; 
 import colors from '../../../constants/colors';
 import AccountCards from '../../../components/cards';
+import FinanceCard from '../../../components/finance';
 
 
 const HomeScreen = () => {
@@ -16,8 +17,9 @@ const HomeScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         <AccountCards />
-        {/* <BottomSheet /> */}
+        <FinanceCard />
       </ScrollView>
+       {/* <BottomSheet /> */}
     </View>
   )
 }

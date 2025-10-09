@@ -1,11 +1,11 @@
 
 export default {
-  // Primary Colors
+ 
   primary: '#1E3A8A',
   primaryLight: '#3B82F6',
   primaryDark: '#1E40AF',
   
-  // Secondary Colors
+
   secondary: '#10B981',
   secondaryLight: '#34D399',
   secondaryDark: '#059669',
@@ -58,4 +58,10 @@ export default {
   // Overlay
   overlay: 'rgba(0, 0, 0, 0.5)',
   overlayLight: 'rgba(0, 0, 0, 0.3)',
+  
+  // Card Gradients
+  cardGradient1: ['#667eea', '#764ba2'] as const,
+  cardGradient2: ['#f093fb', '#f5576c'] as const,
+  cardGradient3: ['#4facfe', '#00f2fe'] as const,
+  cardGradient4: ['#43e97b', '#38f9d7'] as const,
 };
