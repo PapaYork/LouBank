@@ -1,7 +1,6 @@
 import { View, ScrollView } from 'react-native'
 import React from 'react'
 import { StyleSheet } from 'react-native'
-import BottomSheet from '../../../components/bottomsheet';
 import Homeheader from '../../../components/header'; 
 import colors from '../../../constants/colors';
 import AccountCards from '../../../components/cards';
@@ -24,7 +23,6 @@ const HomeScreen = () => {
         <View style={globalStyle.separator} />
       </ScrollView>
       
-       {/* <BottomSheet /> */}
     </View>
   )
 }

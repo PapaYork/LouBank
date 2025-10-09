@@ -6,9 +6,8 @@ const _layout = () => {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#1a1a1a' }}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1a1a1a' } }}>
         <Stack.Screen name="index" />
-        <Stack.Screen name="(auth)/welcome" />
-        <Stack.Screen name="(auth)/signin" />
-        <Stack.Screen name="(auth)/signup" />
+        {/* Register grouped routes instead of individual nested files */}
+        <Stack.Screen name="(auth)" />
         <Stack.Screen name="(tabs)" />
       </Stack>
     </GestureHandlerRootView>
