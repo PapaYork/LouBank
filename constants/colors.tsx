@@ -46,11 +46,6 @@ export default {
   textDisabled: '#9CA3AF',
   textInverse: '#FFFFFF',
   
-  // Border Colors
-  border: '#E5E7EB',
-  borderLight: '#F3F4F6',
-  borderDark: '#D1D5DB',
-  
   // Card Colors
   cardBackground: '#FFFFFF',
   cardShadow: 'rgba(0, 0, 0, 0.1)',

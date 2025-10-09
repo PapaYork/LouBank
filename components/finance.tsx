@@ -8,33 +8,39 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { globalStyle } from '../constants/styles';
 import colors from '../constants/colors';
+import { Ionicons } from '@expo/vector-icons';
 
 const FinanceCard = () => {
   const accounts = [
     {
       id: 1,
       accountName: 'My Bonuses',
+      icon: 'star-outline',
       gradient: colors.cardGradient1,
     },
     {
       id: 2,
-      cardName: 'My Budget',
+      accountName: 'My Budget',
+      icon: 'wallet-outline',
       gradient: colors.cardGradient2,
     },
     {
       id: 3,
-      accountType: 'Finance Analysis',
+      accountName: 'Finance Analysis',
+      icon: 'analytics-outline',
       gradient: colors.cardGradient3,
     },
     {
       id: 4,
-      accountType: 'Savings',
+      accountName: 'Savings',
+      icon: 'cash-outline',
       gradient: colors.cardGradient4,
     },
   ];
 
   return (
     <View style={globalStyle.financeCardContainer}>
+      <Text style={[globalStyle.Title, { textAlign: 'left', paddingHorizontal: 24, marginBottom: 10 }]}>Finance</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -46,7 +52,7 @@ const FinanceCard = () => {
           <TouchableOpacity
             key={account.id}
             style={globalStyle.financeCardWrapper}
-            onPress={() => console.log('Card pressed:', account.id)}
+            onPress={() => console.log('Card pressed:', account.accountName)}
           >
             <LinearGradient
               colors={account.gradient}
@@ -54,10 +60,11 @@ const FinanceCard = () => {
               end={{ x: 1, y: 1 }}
               style={globalStyle.financeCard}
             >
-              <View>
-                <Text style={globalStyle.financeAccountName}>{account.accountName}</Text>
-              </View>
+              <Ionicons name={account.icon as any} size={15} color="white" style={globalStyle.financeCardHeader}/>
             </LinearGradient>
+            <View>
+              <Text style={[globalStyle.financeAccountName, { textAlign: 'left' }]}>{account.accountName}</Text>
+            </View>
           </TouchableOpacity>
         ))}
       </ScrollView>

@@ -6,19 +6,24 @@ import Homeheader from '../../../components/header';
 import colors from '../../../constants/colors';
 import AccountCards from '../../../components/cards';
 import FinanceCard from '../../../components/finance';
+import { globalStyle } from '../../../constants/styles';
 
 
 const HomeScreen = () => {
   return (
     <View style={style.container}>
       <Homeheader />
+      <View style={globalStyle.separator} />
       <ScrollView 
         style={style.scrollView}
         showsVerticalScrollIndicator={false}
       >
         <AccountCards />
+        <View style={globalStyle.separator} />
         <FinanceCard />
+        <View style={globalStyle.separator} />
       </ScrollView>
+      
        {/* <BottomSheet /> */}
     </View>
   )

@@ -16,7 +16,7 @@ const Homeheader = () => {
         </View>
         
         <View style={styles.balanceContainer}> 
-            <Text style={styles.balance}>Your Balance</Text>
+            <Text style={globalStyle.Title}>Your Balance</Text>
         </View>
 
         <View style={styles.subheader}>
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
 
     balanceContainer: {
         marginBottom: 10,
-        paddingHorizontal: 20,
+        paddingHorizontal: 24,
     },
 
     balance: {

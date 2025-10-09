@@ -33,8 +33,9 @@ export const globalStyle = StyleSheet.create({
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.gray700,
-    marginLeft: 50
+    backgroundColor: colors.gray500,
+    marginLeft: 20,
+    marginRight: 20,
   },
   logo: {
     width: '50%',
@@ -42,38 +43,44 @@ export const globalStyle = StyleSheet.create({
     resizeMode: 'contain',
   },
   
-  // Finance Card Styles
+  // Finance Card
   financeCardContainer: {
     marginVertical: 16,
   },
   financeScrollContent: {
     paddingHorizontal: 16,
-    gap: 16,
+    gap: 5,
   },
   financeCardWrapper: {
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 8,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  financeCard: {
-    width: 160,
-    height: 90,
-    borderRadius: 20,
-    padding: 18,
+    backgroundColor: colors.gray700,
+    borderRadius: 24,
+    width: 120,
+    height: 120,
+    padding: 15,
+    margin: 2,
     justifyContent: 'space-between',
   },
+  financeCard: {
+    width: 32,
+    height: 35,
+    borderRadius: 10,
+    padding: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   financeCardHeader: {
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
   },
   financeAccountName: {
+    fontSize: 14,
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontWeight: 'bold',
+  },
+    // Titles
+  Title: {
     fontSize: 16,
     color: 'rgba(255, 255, 255, 0.9)',
-    fontWeight: '600',
-    marginTop: 6,
+    fontWeight: 'bold',
+    marginTop: 10,
   },
 })
