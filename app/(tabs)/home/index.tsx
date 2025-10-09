@@ -1,20 +1,34 @@
-import { View } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import React from 'react'
 import { StyleSheet } from 'react-native'
 import BottomSheet from '../../../components/bottomsheet';
+import Homeheader from '../../../components/header'; 
+import colors from '../../../constants/colors';
+import AccountCards from '../../../components/cards';
+
 
 const HomeScreen = () => {
   return (
     <View style={style.container}>
-      <BottomSheet />
+      <Homeheader />
+      <ScrollView 
+        style={style.scrollView}
+        showsVerticalScrollIndicator={false}
+      >
+        <AccountCards />
+        {/* <BottomSheet /> */}
+      </ScrollView>
     </View>
   )
 }
 
 const style = StyleSheet.create({
   container: {
-    flex: 1,    
-    backgroundColor: 'grey'
+    flex: 1,   
+    backgroundColor: colors.gray800
+  },
+  scrollView: {
+    flex: 1,
   }
 })
 

@@ -3,8 +3,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const _layout = () => {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#1a1a1a' }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1a1a1a' } }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)/welcome" />
         <Stack.Screen name="(auth)/signin" />

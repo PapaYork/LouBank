@@ -36,4 +36,9 @@ export const globalStyle = StyleSheet.create({
     backgroundColor: colors.gray700,
     marginLeft: 50
   },
+  logo: {
+    width: '50%',
+    height: '70%',
+    resizeMode: 'contain',
+  },
 })
