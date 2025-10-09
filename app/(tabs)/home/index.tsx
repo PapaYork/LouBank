@@ -1,19 +1,27 @@
-import { View, ScrollView } from 'react-native'
-import React from 'react'
+import { View, ScrollView, Text, TouchableOpacity } from 'react-native'
+import React, { useRef } from 'react'
 import { StyleSheet } from 'react-native'
 import Homeheader from '../../../components/header'; 
 import colors from '../../../constants/colors';
 import AccountCards from '../../../components/cards';
+import BottomSheet from '../../../components/bottomsheet';
 import FinanceCard from '../../../components/finance';
 import { globalStyle } from '../../../constants/styles';
-
+import { Modalize } from 'react-native-modalize';
 
 const HomeScreen = () => {
+
+   const modalizeRef = useRef<Modalize>(null);
+
+  const onOpen = () => {
+    modalizeRef.current?.open();
+  };
+
   return (
     <View style={style.container}>
       <Homeheader />
       <View style={globalStyle.separator} />
-      <ScrollView 
+    <ScrollView 
         style={style.scrollView}
         showsVerticalScrollIndicator={false}
       >
@@ -21,8 +29,16 @@ const HomeScreen = () => {
         <View style={globalStyle.separator} />
         <FinanceCard />
         <View style={globalStyle.separator} />
-      </ScrollView>
-      
+     
+      <TouchableOpacity onPress={onOpen}>
+       <View style={style.Transactions}>
+        <Text style={style.TransactionsText}>Transactions</Text>
+       </View>
+      </TouchableOpacity>
+     </ScrollView>
+     <Modalize ref={modalizeRef} modalHeight={500}>
+        <BottomSheet />
+     </Modalize>
     </View>
   )
 }
@@ -34,6 +50,18 @@ const style = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
+  },
+  Transactions: {
+    padding: 10,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 30,
+  },
+  TransactionsText: {
+    color: colors.cardGradient4[1],
+    fontSize: 16,
+    fontWeight: 'bold',
   }
 })
 
