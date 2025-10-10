@@ -2,8 +2,8 @@ import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { globalStyle } from '../constants/styles';
-import colors from '../constants/colors';
+import { globalStyle } from '../../constants/styles';
+import colors from '../../constants/colors';
 
 const Homeheader = () => {
   return (
@@ -12,7 +12,7 @@ const Homeheader = () => {
             <TouchableOpacity style={styles.icon}>
                 <Ionicons name="person-circle-outline" size={45} color="white" /> 
             </TouchableOpacity>
-            <Image source={require('../app/assets/images/loubank-logo.png')} style={styles.logo} />
+            <Image source={require('../../app/assets/images/loubank-logo.png')} style={styles.logo} />
         </View>
         
         <View style={styles.balanceContainer}> 

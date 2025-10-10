@@ -1,11 +1,11 @@
 import { View, ScrollView, Text, TouchableOpacity } from 'react-native'
 import React, { useRef } from 'react'
 import { StyleSheet } from 'react-native'
-import Homeheader from '../../../components/header'; 
+import Homeheader from '../../../components/homescreen components/header'; 
 import colors from '../../../constants/colors';
-import AccountCards from '../../../components/cards';
-import BottomSheet from '../../../components/bottomsheet';
-import FinanceCard from '../../../components/finance';
+import AccountCards from '../../../components/homescreen components/cards';
+import BottomSheet from '../../../components/homescreen components/bottomsheet';
+import FinanceCard from '../../../components/homescreen components/finance';
 import { globalStyle } from '../../../constants/styles';
 import { Modalize } from 'react-native-modalize';
 

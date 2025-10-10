@@ -24,6 +24,13 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="cards"
         options={{
+          headerShown: true,
+          headerTitle: "Your Cards",
+          headerShadowVisible: true,
+          headerStyle: {
+            backgroundColor: colors.gray800,
+          },
+          headerTintColor: colors.white,
           title: "Cards",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="card" size={size} color={color} />

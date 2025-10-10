@@ -2,9 +2,11 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-nati
 import React, { useState } from 'react'
 import { Ionicons } from '@expo/vector-icons'
 import { LinearGradient } from 'expo-linear-gradient'
-import colors from '../constants/colors'
+import { useRouter } from 'expo-router'
+import colors from '../../constants/colors'
 
 const BottomSheet = () => {
+  const router = useRouter()
 const Loan = [
   {
     id: 1,
@@ -64,22 +66,22 @@ return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       
       <View style={styles.section}>
-        <TouchableOpacity 
-          style={styles.header}
-          onPress={() => setLoansOpen(!loansOpen)}
-        >
-          <View style={styles.headerLeft}>
+        <View style={styles.header}>
+          <TouchableOpacity 
+            style={styles.headerLeft}
+            onPress={() => setLoansOpen(!loansOpen)}
+          >
             <Ionicons 
               name={loansOpen ? 'chevron-down' : 'chevron-forward'} 
               size={20} 
               color={colors.gray400} 
             />
             <Text style={styles.headerTitle}>CURRENT LOANS</Text>
-          </View>
-          <TouchableOpacity style={styles.addButton}>
-            <Ionicons name="add" size={20} color={colors.surface} />
           </TouchableOpacity>
-        </TouchableOpacity>
+          <TouchableOpacity style={styles.addButton} onPress={() => router.push('/(tabs)/cards')}>
+            <Ionicons name="add" size={20} color={colors.accentLight} />
+          </TouchableOpacity>
+        </View>
 
         {loansOpen && (
           <View style={styles.content}>
@@ -110,24 +112,31 @@ return (
       </View>
 
       <View style={styles.section}>
-        <TouchableOpacity 
-          style={styles.header}
-          onPress={() => setCurrenciesOpen(!currenciesOpen)}
-        >
-          <View style={styles.headerLeft}>
+        <View style={styles.header}>
+          <TouchableOpacity 
+            style={styles.headerLeft}
+            onPress={() => setCurrenciesOpen(!currenciesOpen)}
+          >
             <Ionicons 
               name={currenciesOpen ? 'chevron-down' : 'chevron-forward'} 
               size={20} 
               color={colors.gray400} 
             />
             <Text style={styles.headerTitle}>CURRENCIES AND METALS</Text>
-          </View>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        </View>
 
         {currenciesOpen && (
           <View style={styles.content}>
             
-            <Text style={styles.subheading}>Currencies</Text>
+            <View style={styles.headerRow}>
+              <Text style={styles.subheading}>Currencies</Text>
+              <View style={styles.currencyPrices}>
+                <Text style={[styles.priceLabel, styles.headerLabel]}>Buy</Text>
+                <Text style={[styles.priceLabel, styles.headerLabel]}>Sell</Text>
+              </View>
+            </View>
+
             {Currency.map((currency) => (
               <View key={currency.id} style={styles.currencyRow}>
                 <View style={styles.currencyLeft}>
@@ -143,19 +152,20 @@ return (
                 </View>
 
                 <View style={styles.currencyPrices}>
-                  <View style={styles.priceBox}>
-                    <Text style={styles.priceLabel}>Buy</Text>
-                    <Text style={styles.priceValue}>{currency.buyPrice}</Text>
-                  </View>
-                  <View style={styles.priceBox}>
-                    <Text style={styles.priceLabel}>Sell</Text>
-                    <Text style={styles.priceValue}>{currency.sellPrice}</Text>
-                  </View>
+                  <Text style={styles.priceValue}>{currency.buyPrice}</Text>
+                  <Text style={styles.priceValue}>{currency.sellPrice}</Text>
                 </View>
               </View>
             ))}
 
-            <Text style={styles.subheading}>Metals</Text>
+            <View style={styles.headerRow}>
+              <Text style={styles.subheading}>Metals</Text>
+              <View style={styles.currencyPrices}>
+                <Text style={[styles.priceLabel, styles.headerLabel]}>Buy</Text>
+                <Text style={[styles.priceLabel, styles.headerLabel]}>Sell</Text>
+              </View>
+            </View>
+
             {Metals.map((metal) => (
               <View key={metal.id} style={styles.currencyRow}>
                 <View style={styles.currencyLeft}>
@@ -171,14 +181,8 @@ return (
                 </View>
 
                 <View style={styles.currencyPrices}>
-                  <View style={styles.priceBox}>
-                    <Text style={styles.priceLabel}>Buy</Text>
-                    <Text style={styles.priceValue}>{metal.buyPrice}</Text>
-                  </View>
-                  <View style={styles.priceBox}>
-                    <Text style={styles.priceLabel}>Sell</Text>
-                    <Text style={styles.priceValue}>{metal.sellPrice}</Text>
-                  </View>
+                  <Text style={styles.priceValue}>{metal.buyPrice}</Text>
+                  <Text style={styles.priceValue}>{metal.sellPrice}</Text>
                 </View>
               </View>
             ))}
@@ -329,6 +333,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: colors.white,
+    width: 60,
+    textAlign: 'center',
   },
   banner: {
     flexDirection: 'row',
@@ -366,6 +372,16 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  headerLabel: {
+    width: 60,
+    textAlign: 'center',
   },
 });
 export default BottomSheet

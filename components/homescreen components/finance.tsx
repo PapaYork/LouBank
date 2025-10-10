@@ -6,8 +6,8 @@ import {
   TouchableOpacity, 
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { globalStyle } from '../constants/styles';
-import colors from '../constants/colors';
+import { globalStyle } from '../../constants/styles';
+import colors from '../../constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 
 const FinanceCard = () => {
