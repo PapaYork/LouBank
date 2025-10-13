@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Feather, Ionicons, MaterialIcons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
 import { StyleSheet } from "react-native";
 
@@ -47,11 +47,11 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="transactions"
+        name="messages"
         options={{
-          title: "Transactions",
+          title: "Messages",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="list" size={size} color={color} />
+            <MaterialIcons name="message" size={size} color={color} />
           ),
         }}
       />
